@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Codex 与 GPT 配置指南：各配置教程的导航首页 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 与 GPT 配置指南</title>
+<style>
+  :root{--bg:#efece6;--card:#ffffff;--ink:#1f2329;--muted:#6b7280;--line:#e7e3da;--accent:#2563eb;--orange:#f0883e;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:64px 22px 90px}
+  header{margin-bottom:44px}
+  .eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:12px}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.5px}
+  header p{margin-top:12px;color:var(--muted);font-size:15px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card-h{display:flex;align-items:baseline;gap:11px;font-size:17px;font-weight:700;margin-bottom:16px}
+  .card-h .idx{font-size:13px;font-weight:600;color:var(--orange);font-variant-numeric:tabular-nums}
+  .links{display:grid;gap:9px}
+  .link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:#faf8f3;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+  .link:hover{background:#f3efe5;border-color:#d8d2c4;transform:translateX(3px)}
+  .link .label{font-size:15px;font-weight:600}
+  .link .arrow{color:var(--muted);font-size:16px;transition:color .15s,transform .15s}
+  .link:hover .arrow{color:var(--accent);transform:translateX(4px)}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+  @media(max-width:600px){.wrap{padding:44px 16px 64px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">配置文档</div>
+    <h1>Codex 与 GPT 配置指南</h1>
+    <p>按平台与工具分类整理的配置教程入口，选择对应场景查看详细说明。</p>
+  </header>
+
+  <div class="card">
+    <div class="card-h"><span class="idx">01</span>Codex App 配置</div>
+    <div class="links">
+      <a class="link" href="./codexApp/index.html"><span class="label">进入 Codex App 配置教程</span><span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><span class="idx">02</span>Codex CLI 配置</div>
+    <div class="links">
+      <a class="link" href="./MacOSLinuxCodex 安装指南.html"><span class="label">macOS / Linux</span><span class="arrow">&rarr;</span></a>
+      <a class="link" href="./Windows Codex安装指南.html"><span class="label">Windows</span><span class="arrow">&rarr;</span></a>
+      <a class="link" href="./截图/codex-guide.html"><span class="label">主流 IDE 配置 Codex</span><span class="arrow">&rarr;</span></a>
+      <a class="link" href="./截图2/cc-switch-config-tutorial.html"><span class="label">CC-Switch 配置 GPT</span><span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><span class="idx">03</span>OpenClaw 配置指南</div>
+    <div class="links">
+      <a class="link" href="./OpenClaw.html"><span class="label">进入 OpenClaw</span><span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><span class="idx">04</span>生图 API 调用指南</div>
+    <div class="links">
+      <a class="link" href="./生图API调用说明.html"><span class="label">gpt-image-2 生图 API 调用</span><span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><span class="idx">05</span>PivotStack 接入使用说明</div>
+    <div class="links">
+      <a class="link" href="./PivotStack接入使用说明.html"><span class="label">PivotStack 接入使用说明</span><span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+
+  <footer>Codex 与 GPT 配置指南</footer>
+</div>
+</body>
+</html>

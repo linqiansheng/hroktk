@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- PivotStack 接入使用说明：Claude 配置 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PivotStack 接入使用说明</title>
+<style>
+  :root{--bg:#efece6;--card:#ffffff;--ink:#1f2329;--muted:#6b7280;--line:#e7e3da;--accent:#2563eb;--orange:#f0883e;--green:#22c55e;--hot:#e5484d;--term:#0b0b0c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:44px 22px 90px}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:24px}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15px;margin:10px 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card-h{font-size:17px;font-weight:700;margin-bottom:18px}
+  h3{font-size:15px;font-weight:700;margin:22px 0 8px}
+  p{margin:8px 0;font-size:14.5px}
+  .muted{color:var(--muted)}
+  a{color:var(--accent);word-break:break-all}
+  code.f{background:#f1efe9;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 13px;text-align:left}
+  th{background:#faf8f3;font-weight:700;width:120px}
+  .term{background:var(--term);border-radius:11px;margin:12px 0 4px;overflow:hidden}
+  .term-bar{display:flex;align-items:center;height:34px;padding:0 13px;background:#161618}
+  .dot{width:11px;height:11px;border-radius:50%;margin-right:7px}
+  .d1{background:#ff5f56}.d2{background:#ffbd2e}.d3{background:#27c93f}
+  .term-bar .copy{margin-left:auto;background:transparent;border:1px solid #3a3a3d;color:#b9b9bd;font-size:12px;padding:3px 10px;border-radius:5px;cursor:pointer}
+  .term-bar .copy:hover{color:#fff;border-color:#6a6a6d}
+  .term pre{padding:15px 18px;overflow-x:auto;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:13px;line-height:1.7;color:#e6e6e6;white-space:pre-wrap}
+  .note{background:#f6f1e7;border:1px solid #e6dcc6;border-radius:10px;padding:13px 17px;font-size:14px;color:#7a6a45;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; 返回首页</a>
+  <h1>PivotStack 接入使用说明</h1>
+  <p class="sub">在 CC-Switch 中新增供应商接入 Claude，完美兼容 Claude Code。</p>
+
+  <div class="card">
+    <div class="card-h">CC-Switch 插件配置示例</div>
+    <p class="muted">仓库地址：<a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener">https://github.com/farion1231/cc-switch</a></p>
+    <p>在 CC-Switch 中新增供应商，参考以下配置项：</p>
+    <table><tbody>
+      <tr><th>请求地址</th><td><code class="f">http://115.191.35.73:8990</code>（填兼容 Claude API 的服务端点，不要以斜杠结尾）</td></tr>
+      <tr><th>API Key</th><td>填入你的 sk 开头 ApiKey</td></tr>
+      <tr><th>API 格式</th><td>Anthropic Messages（原生）</td></tr>
+    </tbody></table>
+
+    <h3>API 站点模型设置</h3>
+    <div class="term">
+      <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+      <pre>claude-opus-4-7   或  claude-opus-4.7
+claude-opus-4-6   或  claude-opus-4.6
+claude-sonnet-4-6 或  claude-sonnet4.6
+claude-sonnet-4-5 或  claude-sonnet-4.5（暂时没货）</pre>
+    </div>
+    <div class="note">配置完成后打开 Claude Code 输入 <code class="f">/model</code> 即可在以上模型间切换。主模型、Haiku 默认模型、Opus 默认模型按需填写——想用什么模型就填什么，例如 Haiku 默认填 <code class="f">claude-sonnet-4-5</code>，在 Claude Code 中选 Haiku 实际就是用 sonnet 4.5。</div>
+  </div>
+</div>
+<script>
+function cp(btn){
+  var pre=btn.closest('.term').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(function(){
+    btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500);
+  });
+}
+</script>
+</body>
+</html>

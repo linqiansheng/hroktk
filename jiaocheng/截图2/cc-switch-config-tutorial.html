@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- CC-Switch 配置 GPT：在 Codex 分组下新增自定义供应商 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CC-Switch 配置 GPT</title>
+<style>
+  :root{--bg:#efece6;--card:#ffffff;--ink:#1f2329;--muted:#6b7280;--line:#e7e3da;--accent:#2563eb;--orange:#f0883e;--green:#22c55e;--hot:#e5484d;--term:#0b0b0c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:44px 22px 90px}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:24px}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15px;margin:10px 0 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card-h{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;margin-bottom:18px}
+  .step{display:flex;gap:16px;padding:14px 0}
+  .step+.step{border-top:1px solid var(--line)}
+  .badge{flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .s-body{flex:1;min-width:0}
+  .s-title{font-weight:700;font-size:15px}
+  .s-desc{color:var(--muted);font-size:14px;margin:6px 0}
+  .s-desc a{color:var(--accent);word-break:break-all}
+  ul{margin:8px 0 4px 20px;color:var(--muted);font-size:14px}
+  ul li{margin:5px 0}
+  code.f{background:#f1efe9;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 13px;text-align:left}
+  th{background:#faf8f3;font-weight:700;width:130px}
+  .tip{background:#f6f1e7;border:1px solid #e6dcc6;border-radius:10px;padding:13px 17px;font-size:14px;color:#7a6a45;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; 返回首页</a>
+  <h1>CC-Switch 配置 GPT</h1>
+  <p class="sub">通过在 Codex 分组下新增自定义供应商，使用 CC-Switch 接入 GPT。仓库地址：<a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener" style="color:var(--accent)">https://github.com/farion1231/cc-switch</a></p>
+
+  <div class="card">
+    <div class="card-h">配置步骤</div>
+
+    <div class="step">
+      <div class="badge">1</div>
+      <div class="s-body">
+        <div class="s-title">打开 CC-Switch</div>
+        <div class="s-desc">进入初始界面。</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">2</div>
+      <div class="s-body">
+        <div class="s-title">切换到 Codex 分组</div>
+        <div class="s-desc">新增的 GPT 配置将归入此分组。</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">3</div>
+      <div class="s-body">
+        <div class="s-title">选择自定义供应商</div>
+        <div class="s-desc">在 Codex 供应商列表中选择「自定义配置」。</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">4</div>
+      <div class="s-body">
+        <div class="s-title">填写所需参数</div>
+        <ul>
+          <li>API Key（来自服务商）。</li>
+          <li>请求地址：填写兼容 OpenAI Response 格式的服务端点，不要以斜杠结尾。</li>
+          <li>模型名称（推荐 gpt-5.5）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">5</div>
+      <div class="s-body">
+        <div class="s-title">添加并激活</div>
+        <div class="s-desc">添加后立即生效，即可开始使用该供应商。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">参数速查</div>
+    <table>
+      <tbody>
+        <tr><th>供应商名称</th><td>NiuFlu</td></tr>
+        <tr><th>API 接入地址</th><td><code class="f">https://niuflu.com/v1</code></td></tr>
+        <tr><th>主模型</th><td><code class="f">gpt-5.5</code></td></tr>
+        <tr><th>备用模型</th><td><code class="f">gpt-5.4</code></td></tr>
+      </tbody>
+    </table>
+    <div class="tip">配置添加后立即生效。后续可随时进入该供应商设置中修改 API Key、接入地址或模型名称。</div>
+  </div>
+</div>
+</body>
+</html>

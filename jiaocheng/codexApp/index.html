@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Codex App 配置：下载登录、打开 config.toml、填写配置 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex App 配置</title>
+<style>
+  :root{--bg:#efece6;--card:#ffffff;--ink:#1f2329;--muted:#6b7280;--line:#e7e3da;--accent:#2563eb;--orange:#f0883e;--green:#22c55e;--hot:#e5484d;--term:#0b0b0c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:44px 22px 90px}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:24px}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15px;margin:10px 0 22px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .btn{display:inline-flex;align-items:center;padding:10px 20px;border-radius:9px;font-size:14px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn:hover{filter:brightness(.97)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card-h{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;margin-bottom:20px}
+  .card-h svg{width:18px;height:18px;color:var(--muted)}
+  .step{display:flex;gap:16px;padding:14px 0}
+  .step+.step{border-top:1px solid var(--line)}
+  .badge{flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .s-body{flex:1;min-width:0}
+  .s-title{font-weight:700;font-size:15px}
+  .s-desc{color:var(--muted);font-size:14px;margin:6px 0}
+  .s-desc a{color:var(--accent);word-break:break-all}
+  ol{margin:8px 0 4px 20px;color:var(--muted);font-size:14px}
+  ol li{margin:5px 0}
+  .hot{color:var(--hot);font-weight:600}
+  code.f{background:#f1efe9;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px}
+  .term{background:var(--term);border-radius:11px;margin:12px 0 4px;overflow:hidden}
+  .term-bar{display:flex;align-items:center;height:34px;padding:0 13px;background:#161618}
+  .term-name{color:#9a9aa0;font-size:12px;margin-left:10px;font-family:"SF Mono",Consolas,monospace}
+  .dot{width:11px;height:11px;border-radius:50%;margin-right:7px}
+  .d1{background:#ff5f56}.d2{background:#ffbd2e}.d3{background:#27c93f}
+  .term-bar .copy{margin-left:auto;background:transparent;border:1px solid #3a3a3d;color:#b9b9bd;font-size:12px;padding:3px 10px;border-radius:5px;cursor:pointer}
+  .term-bar .copy:hover{color:#fff;border-color:#6a6a6d}
+  .term pre{padding:15px 18px;overflow-x:auto;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:13px;line-height:1.65;color:#e6e6e6}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px}
+  .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 2px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+  th{background:#faf8f3;font-weight:700}
+  .tip{background:#f6f1e7;border:1px solid #e6dcc6;border-radius:10px;padding:13px 17px;font-size:14px;color:#7a6a45;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">&larr; 返回首页</a>
+  <h1>Codex App 配置</h1>
+  <p class="sub">下载并打开 Codex App，使用 API Key 登录后修改 config.toml，即可接入服务。</p>
+  <div class="actions">
+    <a class="btn primary" href="https://openai.com/zh-Hans-CN/codex/" target="_blank" rel="noopener">打开下载地址</a>
+    <a class="btn" href="#config">查看配置代码</a>
+  </div>
+
+  <div class="card">
+    <div class="card-h">第一步：登录</div>
+    <div class="step">
+      <div class="badge">1</div>
+      <div class="s-body">
+        <div class="s-title">下载并打开 Codex App</div>
+        <div class="s-desc">下载地址：<a href="https://openai.com/zh-Hans-CN/codex/" target="_blank" rel="noopener">https://openai.com/zh-Hans-CN/codex/</a>（支持 Windows / macOS）</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">2</div>
+      <div class="s-body">
+        <div class="s-title">输入 API Key 完成登录</div>
+        <div class="s-desc">打开 Codex App 后，输入 API Key 即可完成登录。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">第二步：打开配置文件</div>
+    <div class="step" style="border:0;padding-top:0">
+      <div class="s-body">
+        <div class="s-desc">进入设置中的配置页面，点击 <strong>Open config.toml</strong> 打开本地配置文件：</div>
+        <ol>
+          <li>点击设置。</li>
+          <li>选择配置。</li>
+          <li>点击 <strong>Open config.toml</strong>。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="config">
+    <div class="card-h">第三步：填写配置</div>
+    <div class="s-desc" style="margin-bottom:6px">根据系统选择对应配置块，复制到 config.toml 并保存。</div>
+
+    <div class="lbl">Windows 配置</div>
+    <div class="term">
+      <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="term-name">config.toml</span><button class="copy" onclick="cp(this)">复制</button></div>
+      <pre>model_provider = "NiuFlu"
+model = "gpt-5.5"
+model_reasoning_effort = "medium"
+network_access = "enabled"
+disable_response_storage = true
+windows_wsl_setup_acknowledged = true
+model_verbosity = "medium"
+personality = "friendly"
+
+[model_providers.NiuFlu]
+name = "NiuFlu"
+base_url = "https://niuflu.com/v1"
+wire_api = "responses"
+requires_openai_auth = true
+
+[windows]
+sandbox = "elevated"</pre>
+    </div>
+
+    <div class="lbl">Mac 配置</div>
+    <div class="term">
+      <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="term-name">config.toml</span><button class="copy" onclick="cp(this)">复制</button></div>
+      <pre>model_provider = "NiuFlu"
+model = "gpt-5.5"
+model_reasoning_effort = "medium"
+network_access = "enabled"
+disable_response_storage = true
+windows_wsl_setup_acknowledged = true
+model_verbosity = "medium"
+personality = "friendly"
+
+[model_providers.NiuFlu]
+name = "NiuFlu"
+base_url = "https://niuflu.com/v1"
+wire_api = "responses"
+requires_openai_auth = true</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">配置参数说明</div>
+    <table>
+      <thead><tr><th>参数</th><th>取值</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>model_provider</td><td>"NiuFlu"</td><td>使用 NiuFlu API 提供方</td></tr>
+        <tr><td>model</td><td>"gpt-5.5"</td><td>使用的模型名称</td></tr>
+        <tr><td>model_reasoning_effort</td><td>"medium / high"</td><td>推理强度，设为均衡 / 高质量模式</td></tr>
+        <tr><td>network_access</td><td>"enabled"</td><td>开启网络访问</td></tr>
+        <tr><td>disable_response_storage</td><td>true</td><td>不在服务器存储响应内容</td></tr>
+        <tr><td>windows_wsl_setup_acknowledged</td><td>true</td><td>确认 WSL 设置（Windows 用户需开启）</td></tr>
+        <tr><td>model_verbosity</td><td>"medium"</td><td>输出详细程度</td></tr>
+        <tr><td>personality</td><td>"friendly"</td><td>AI 风格，设为友好模式</td></tr>
+        <tr><td>base_url</td><td>"https://niuflu.com/v1"</td><td>API 访问地址</td></tr>
+        <tr><td>wire_api</td><td>"responses"</td><td>使用 Responses API 协议</td></tr>
+        <tr><td>requires_openai_auth</td><td>true</td><td>使用 OpenAI 兼容鉴权</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">完成以上配置后，保存文件并重启 Codex 插件 / App 即可正常使用。</div>
+  </div>
+</div>
+<script>
+function cp(btn){
+  var pre=btn.closest('.term').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(function(){
+    btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500);
+  });
+}
+</script>
+</body>
+</html>

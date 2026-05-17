@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- OpenClaw 配置指南：安装与 API 接入配置 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenClaw 配置指南</title>
+<style>
+  :root{--bg:#efece6;--card:#ffffff;--ink:#1f2329;--muted:#6b7280;--line:#e7e3da;--accent:#2563eb;--orange:#f0883e;--green:#22c55e;--hot:#e5484d;--term:#0b0b0c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:44px 22px 90px}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:24px}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15px;margin:10px 0 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card-h{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;margin-bottom:18px}
+  .step{display:flex;gap:16px;padding:14px 0}
+  .step+.step{border-top:1px solid var(--line)}
+  .badge{flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .s-body{flex:1;min-width:0}
+  .s-title{font-weight:700;font-size:15px}
+  .s-desc{color:var(--muted);font-size:14px;margin:6px 0}
+  .s-desc a{color:var(--accent);word-break:break-all}
+  ul{margin:8px 0 4px 20px;color:var(--muted);font-size:14px}
+  ul li{margin:5px 0}
+  code.f{background:#f1efe9;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px}
+  .term{background:var(--term);border-radius:11px;margin:12px 0 4px;overflow:hidden}
+  .term-bar{display:flex;align-items:center;height:34px;padding:0 13px;background:#161618}
+  .term-name{color:#9a9aa0;font-size:12px;margin-left:10px;font-family:"SF Mono",Consolas,monospace}
+  .dot{width:11px;height:11px;border-radius:50%;margin-right:7px}
+  .d1{background:#ff5f56}.d2{background:#ffbd2e}.d3{background:#27c93f}
+  .term-bar .copy{margin-left:auto;background:transparent;border:1px solid #3a3a3d;color:#b9b9bd;font-size:12px;padding:3px 10px;border-radius:5px;cursor:pointer}
+  .term-bar .copy:hover{color:#fff;border-color:#6a6a6d}
+  .term pre{padding:15px 18px;overflow-x:auto;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:13px;line-height:1.65;color:#e6e6e6}
+  .cmd::before{content:"$ ";color:var(--green)}
+  .k{color:#79c0ff}.v{color:#a5d6a8}
+  .tip{background:#f6f1e7;border:1px solid #e6dcc6;border-radius:10px;padding:13px 17px;font-size:14px;color:#7a6a45;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; 返回首页</a>
+  <h1>OpenClaw 配置指南</h1>
+  <p class="sub">OpenClaw 是一款开源的个人 AI 助手平台，支持自动化任务和本地化操作。</p>
+
+  <div class="card">
+    <div class="card-h">相关资源</div>
+    <div class="step" style="border:0;padding-top:0">
+      <div class="s-body">
+        <ul>
+          <li>官方网站：<a href="https://openclaw.ai/" target="_blank" rel="noopener">https://openclaw.ai/</a></li>
+          <li>代码仓库：<a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">https://github.com/openclaw/openclaw</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">安装</div>
+    <div class="step">
+      <div class="badge">1</div>
+      <div class="s-body">
+        <div class="s-title">macOS / Linux</div>
+        <div class="s-desc">环境要求：macOS 10.15+ 或主流 Linux 发行版（Ubuntu 18.04+、Debian 10+、CentOS 7+）。</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre><span class="cmd">curl -fsSL https://openclaw.ai/install.sh | bash</span></pre>
+        </div>
+        <div class="s-desc">配置文件位置：<code class="f">~/.openclaw/openclaw.json</code></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">2</div>
+      <div class="s-body">
+        <div class="s-title">Windows</div>
+        <div class="s-desc">环境要求：Windows 10/11，PowerShell 5.1+。</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre><span class="cmd">iwr -useb https://openclaw.ai/install.ps1 | iex</span></pre>
+        </div>
+        <div class="s-desc">配置文件位置：<code class="f">C:\Users\[用户名]\.openclaw\openclaw.json</code></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">API 配置（两个平台通用）</div>
+    <div class="step" style="border:0;padding-top:0">
+      <div class="s-body">
+        <div class="s-desc">编辑上述配置文件，替换其中的 <code class="f">models</code> 部分，并填入你的 API Key。接入地址为 <code class="f">https://niuflu.com/v1</code>，API 类型为 <code class="f">openai-responses</code>，模型 <code class="f">gpt-5.4</code> 支持文本与图片输入。</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="term-name">openclaw.json</span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre>{
+  <span class="k">"models"</span>: {
+    <span class="k">"providers"</span>: {
+      <span class="k">"niuflu-gpt"</span>: {
+        <span class="k">"baseUrl"</span>: <span class="v">"https://niuflu.com/v1"</span>,
+        <span class="k">"apiKey"</span>: <span class="v">"你的 API Key"</span>,
+        <span class="k">"api"</span>: <span class="v">"openai-responses"</span>,
+        <span class="k">"models"</span>: [
+          { <span class="k">"id"</span>: <span class="v">"gpt-5.4"</span>, <span class="k">"name"</span>: <span class="v">"gpt-5.4"</span>, <span class="k">"reasoning"</span>: true, <span class="k">"input"</span>: [<span class="v">"text"</span>, <span class="v">"image"</span>] }
+        ]
+      }
+    }
+  }
+}</pre>
+        </div>
+        <div class="tip">保存前将 apiKey 替换为你的个人凭证，修改后重启 OpenClaw 使新配置生效。</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function cp(btn){
+  var pre=btn.closest('.term').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(function(){
+    btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500);
+  });
+}
+</script>
+</body>
+</html>

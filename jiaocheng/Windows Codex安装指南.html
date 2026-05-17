@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- Windows Codex 安装指南：环境准备、安装、配置、验证 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Codex 安装指南</title>
+<style>
+  :root{--bg:#efece6;--card:#ffffff;--ink:#1f2329;--muted:#6b7280;--line:#e7e3da;--accent:#2563eb;--orange:#f0883e;--green:#22c55e;--hot:#e5484d;--term:#0b0b0c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:44px 22px 90px}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:24px}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15px;margin:10px 0 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card-h{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;margin-bottom:20px}
+  .card-h svg{width:18px;height:18px;color:var(--muted)}
+  .step{display:flex;gap:16px;padding:14px 0}
+  .step+.step{border-top:1px solid var(--line)}
+  .badge{flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .badge.star{background:var(--green)}
+  .s-body{flex:1;min-width:0}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--orange);background:rgba(240,136,62,.12);border-radius:4px;padding:1px 7px;margin-right:7px}
+  .s-title{font-weight:700;font-size:15px}
+  .s-desc{color:var(--muted);font-size:14px;margin:6px 0}
+  .hot{color:var(--hot);font-weight:600}
+  code.f{background:#f1efe9;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px}
+  a{color:var(--accent);word-break:break-all}
+  .term{background:var(--term);border-radius:11px;margin:12px 0 4px;overflow:hidden}
+  .term-bar{display:flex;align-items:center;height:34px;padding:0 13px;background:#161618}
+  .dot{width:11px;height:11px;border-radius:50%;margin-right:7px}
+  .d1{background:#ff5f56}.d2{background:#ffbd2e}.d3{background:#27c93f}
+  .term-bar .copy{margin-left:auto;background:transparent;border:1px solid #3a3a3d;color:#b9b9bd;font-size:12px;padding:3px 10px;border-radius:5px;cursor:pointer}
+  .term-bar .copy:hover{color:#fff;border-color:#6a6a6d}
+  .term pre{padding:15px 18px;overflow-x:auto;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:13px;line-height:1.65;color:#e6e6e6}
+  .cmd::before{content:"$ ";color:var(--green)}
+  .ps::before{content:"PS> ";color:var(--green)}
+  .cmt{color:#7d7d83}
+  .k{color:#79c0ff}.v{color:#a5d6a8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; 返回首页</a>
+  <h1>Windows Codex 安装指南</h1>
+  <p class="sub">系统要求：Windows 10（版本 1809 / build 17763）及以上。从环境准备到安装验证的完整步骤。</p>
+
+  <div class="card">
+    <div class="card-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      安装前环境准备
+    </div>
+    <div class="step">
+      <div class="badge">1</div>
+      <div class="s-body">
+        <div class="s-title"><span class="tag">此步骤在桌面</span>下载 Git</div>
+        <div class="s-desc">访问 <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">https://git-scm.com/downloads/win</a> ，安装时全都下一步，不要修改路径。</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">2</div>
+      <div class="s-body">
+        <div class="s-title"><span class="tag">此步骤在桌面</span>下载 Node.js</div>
+        <div class="s-desc">访问 <a href="https://nodejs.org/zh-cn/download" target="_blank" rel="noopener">https://nodejs.org/zh-cn/download</a> ，安装时全都下一步，不要修改路径。</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="badge">3</div>
+      <div class="s-body">
+        <div class="s-title"><span class="tag">此步骤在 PowerShell</span>验证环境</div>
+        <div class="s-desc">打开 PowerShell，确认 Node.js 已正确安装：</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre><span class="ps">node -v</span>
+<span class="ps">npm -v</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      安装步骤
+    </div>
+
+    <div class="step">
+      <div class="badge star">&#9733;</div>
+      <div class="s-body">
+        <div class="s-title">安装 Codex 官方原版包</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre><span class="cmd">npm install -g @openai/codex</span>
+<span class="cmt"># 或者</span>
+<span class="cmd">brew install codex</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge">2</div>
+      <div class="s-body">
+        <div class="s-title">创建目录</div>
+        <div class="s-desc">删除 <code class="f">C:\Users\[用户名]\.codex</code> 目录（若有），然后重新创建：</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre><span class="ps">Remove-Item -Recurse -Force "$env:USERPROFILE\.codex" -ErrorAction Ignore</span>
+<span class="ps">New-Item -ItemType Directory "$env:USERPROFILE\.codex"</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge">3</div>
+      <div class="s-body">
+        <div class="s-title">登录网站</div>
+        <div class="s-desc">访问 <a href="https://niuflu.com/console" target="_blank" rel="noopener">https://niuflu.com/console</a> ，在令牌管理处，添加令牌并复制密钥出来。</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge">4</div>
+      <div class="s-body">
+        <div class="s-title">创建 <code class="f">auth.json</code> 文件</div>
+        <div class="s-desc">删除 <code class="f">C:\Users\[用户名]\.codex</code> 路径下已存在的 <code class="f">auth.json</code> 文件（若有），然后新建一个 <code class="f">auth.json</code>，内容为：</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre>{
+  <span class="k">"OPENAI_API_KEY"</span>: <span class="v">"你的 API_KEY"</span>
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge">5</div>
+      <div class="s-body">
+        <div class="s-title">创建 <code class="f">config.toml</code> 文件</div>
+        <div class="s-desc">删除 <code class="f">C:\Users\[用户名]\.codex</code> 路径下已存在的 <code class="f">config.toml</code> 文件（若有），然后新建一个 <code class="f">config.toml</code>，<span class="hot">内容直接复制下方配置</span>：</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre>model_provider = "NiuFlu"
+model = "gpt-5.4"
+model_reasoning_effort = "xhigh"
+disable_response_storage = true
+preferred_auth_method = "apikey"
+
+[model_providers.NiuFlu]
+name = "NiuFlu"
+base_url = "https://niuflu.com/v1"
+wire_api = "responses"</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge">6</div>
+      <div class="s-body">
+        <div class="s-title">验证安装</div>
+        <div class="s-desc">重启终端后运行：</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre><span class="cmd">codex -v</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      开始使用
+    </div>
+    <div class="step" style="border:0;padding-top:0">
+      <div class="s-body">
+        <div class="s-desc">进入项目文件夹后执行 <code class="f">codex</code> 即可启动，完整支持 VSCode 官方插件。</div>
+        <div class="term">
+          <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+          <pre><span class="cmd">cd 你的项目文件夹</span>
+<span class="cmd">codex</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function cp(btn){
+  var pre=btn.closest('.term').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(function(){
+    btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500);
+  });
+}
+</script>
+</body>
+</html>

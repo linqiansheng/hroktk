@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- gpt-image-2 生图 API 调用说明：接口信息、参数、调用示例、常见问题 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gpt-image-2 生图 API 调用</title>
+<style>
+  :root{--bg:#efece6;--card:#ffffff;--ink:#1f2329;--muted:#6b7280;--line:#e7e3da;--accent:#2563eb;--orange:#f0883e;--green:#22c55e;--hot:#e5484d;--term:#0b0b0c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:44px 22px 90px}
+  .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:24px}
+  .back:hover{color:var(--accent)}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:15px;margin:10px 0 30px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card-h{font-size:16px;font-weight:700;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}
+  th{background:#faf8f3;font-weight:700;width:140px}
+  code.f{background:#f1efe9;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px}
+  ul{margin:6px 0 0 20px;color:var(--muted);font-size:14px}
+  ul li{margin:6px 0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0}
+  .tab{background:#f1efe9;border:1px solid var(--line);border-bottom:none;color:var(--muted);padding:8px 18px;font-size:13px;font-weight:600;border-radius:8px 8px 0 0;cursor:pointer}
+  .tab.active{background:var(--term);color:#fff;border-color:var(--term)}
+  .panel{display:none}.panel.active{display:block}
+  .term{background:var(--term);border-radius:0 11px 11px 11px;overflow:hidden}
+  .term-bar{display:flex;align-items:center;height:34px;padding:0 13px;background:#161618}
+  .dot{width:11px;height:11px;border-radius:50%;margin-right:7px}
+  .d1{background:#ff5f56}.d2{background:#ffbd2e}.d3{background:#27c93f}
+  .term-bar .copy{margin-left:auto;background:transparent;border:1px solid #3a3a3d;color:#b9b9bd;font-size:12px;padding:3px 10px;border-radius:5px;cursor:pointer}
+  .term-bar .copy:hover{color:#fff;border-color:#6a6a6d}
+  .term pre{padding:15px 18px;overflow-x:auto;font-family:"SF Mono",Consolas,Menlo,monospace;font-size:13px;line-height:1.65;color:#e6e6e6}
+  .tip{background:#f6f1e7;border:1px solid #e6dcc6;border-radius:10px;padding:13px 17px;font-size:14px;color:#7a6a45;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; 返回首页</a>
+  <h1>gpt-image-2 生图 API 调用</h1>
+  <p class="sub">兼容 OpenAI 图像生成接口，使用 gpt-image-2 模型按文本提示词生成图片。</p>
+
+  <div class="card">
+    <div class="card-h">接口信息</div>
+    <table><tbody>
+      <tr><th>Base URL</th><td><code class="f">https://niuflu.com/v1</code></td></tr>
+      <tr><th>Endpoint</th><td><code class="f">POST /images/generations</code></td></tr>
+      <tr><th>推荐模型</th><td><code class="f">gpt-image-2</code></td></tr>
+      <tr><th>鉴权</th><td>HTTP 头 <code class="f">Authorization: Bearer sk-你的APIKey</code></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="card">
+    <div class="card-h">核心参数</div>
+    <table>
+      <thead><tr><th style="width:auto">参数</th><th style="width:auto">说明</th></tr></thead>
+      <tbody>
+        <tr><td><code class="f">size</code></td><td><code class="f">1024x1024</code>（方形）、<code class="f">1024x1536</code>（竖图）、<code class="f">1536x1024</code>（横图）</td></tr>
+        <tr><td><code class="f">quality</code></td><td>设为 <code class="f">high</code> 可提升清晰度，但会增加处理时间</td></tr>
+        <tr><td><code class="f">n</code></td><td>生成数量；保持为 <code class="f">1</code> 更快且更稳定</td></tr>
+        <tr><td><code class="f">timeout</code></td><td>客户端超时建议至少 300 秒</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-h">调用示例</div>
+    <div class="tabs">
+      <div class="tab active" onclick="sw(this,'curl')">PowerShell curl</div>
+      <div class="tab" onclick="sw(this,'py')">Python</div>
+      <div class="tab" onclick="sw(this,'js')">JavaScript</div>
+    </div>
+
+    <div class="panel active" id="curl">
+      <div class="term">
+        <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+        <pre>curl https://niuflu.com/v1/images/generations `
+  -H "Authorization: Bearer sk-你的APIKey" `
+  -H "Content-Type: application/json" `
+  -d '{
+    "model": "gpt-image-2",
+    "prompt": "A small green square centered on a white background.",
+    "size": "1024x1024",
+    "quality": "high",
+    "n": 1
+  }'</pre>
+      </div>
+    </div>
+
+    <div class="panel" id="py">
+      <div class="term">
+        <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+        <pre>import requests
+
+resp = requests.post(
+    "https://niuflu.com/v1/images/generations",
+    headers={
+        "Authorization": "Bearer sk-你的APIKey",
+        "Content-Type": "application/json",
+    },
+    json={
+        "model": "gpt-image-2",
+        "prompt": "A small green square centered on a white background.",
+        "size": "1024x1024",
+        "quality": "high",
+        "n": 1,
+    },
+    timeout=300,
+)
+print(resp.json())</pre>
+      </div>
+    </div>
+
+    <div class="panel" id="js">
+      <div class="term">
+        <div class="term-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><button class="copy" onclick="cp(this)">复制</button></div>
+        <pre>const resp = await fetch("https://niuflu.com/v1/images/generations", {
+  method: "POST",
+  headers: {
+    "Authorization": "Bearer sk-你的APIKey",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    model: "gpt-image-2",
+    prompt: "A small green square centered on a white background.",
+    size: "1024x1024",
+    quality: "high",
+    n: 1,
+  }),
+});
+const data = await resp.json();
+console.log(data);</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">常见问题</div>
+    <ul>
+      <li><strong>401 鉴权失败</strong>：API Key 缺失或填写错误，检查 <code class="f">Authorization</code> 头格式。</li>
+      <li><strong>400 请求错误</strong>：JSON 语法问题、参数名拼写错误，或使用了不支持的规格。</li>
+    </ul>
+    <div class="tip">建议先用基础参数测试：提示词 <code class="f">A small green square centered on a white background.</code>，分辨率 <code class="f">1024x1024</code>，确认通路正常后再调整其他参数。</div>
+  </div>
+</div>
+<script>
+function cp(btn){
+  var pre=btn.closest('.term').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(function(){
+    btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500);
+  });
+}
+function sw(tab,id){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+  tab.classList.add('active');document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
